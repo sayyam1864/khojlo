@@ -1,0 +1,21 @@
+# Runtime packages for the API. Vercel reads this file, and backend/requirements.txt points here.
+# Version ranges (not hard pins) so wheels resolve on the local Python 3.14.
+fastapi>=0.115
+uvicorn[standard]>=0.34
+sqlalchemy>=2.0.36
+alembic>=1.14
+psycopg2-binary>=2.9.10
+pydantic>=2.11
+pydantic-settings>=2.7
+python-jose[cryptography]>=3.3
+bcrypt>=4.2
+python-multipart>=0.0.20
+email-validator>=2.2
+google-auth>=2.35
+requests>=2.32
+# IANA timezone data for zoneinfo (Windows ships none) used for "open now".
+tzdata>=2024.1
+# Photo uploads: validate, fix orientation, strip metadata, resize, find the focal point.
+pillow>=11.0
+# Calls the language-model providers (Kai).
+httpx>=0.28

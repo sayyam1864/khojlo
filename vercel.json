@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'Python packages are installed for api/; Flutter is installed by the build script.'",
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "frontend/build/web",
+  "regions": ["sin1"],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 120,
+      "includeFiles": "backend/{app,alembic,evals/moderation}/**",
+      "excludeFiles": "{frontend/**,docs/**,backend/tests/**}"
+    }
+  },
+  "crons": [{ "path": "/api/v1/cron/reset-demo", "schedule": "0 22 * * *" }],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

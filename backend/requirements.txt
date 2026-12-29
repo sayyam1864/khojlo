@@ -1,0 +1,2 @@
+# The list lives in the repository root, where Vercel looks for it.
+-r ../requirements.txt

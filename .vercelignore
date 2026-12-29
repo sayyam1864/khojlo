@@ -1,0 +1,11 @@
+docs
+backend/tests
+backend/.venv
+backend/.env
+frontend/android
+frontend/ios
+frontend/test
+frontend/build
+frontend/.dart_tool
+frontend/dart_defines.json
+**/__pycache__
