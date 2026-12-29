@@ -23,3 +23,6 @@ cd "$ROOT/frontend"
 flutter pub get
 # The API is on the same address, under /api. DEMO adds the one-tap demo accounts.
 flutter build web --release --dart-define=KHOJLO_API=/api/v1 --dart-define=DEMO=true
+# GitHub can't play a video from the repository, so the README links to this copy.
+mkdir -p build/web/video
+cp "$ROOT/docs/video/khojlo-intro.mp4" build/web/video/

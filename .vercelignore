@@ -1,4 +1,5 @@
-docs
+docs/*
+!docs/video
 backend/tests
 backend/.venv
 backend/.env

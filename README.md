@@ -14,7 +14,13 @@ Final Year Project, BS Software Engineering, COMSATS University Islamabad, Abbot
 ![OpenStreetMap](https://img.shields.io/badge/Maps-OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-820%20API%20%2B%20270%20app-1D6D5A)
 
-<!-- LIVE_DEMO -->
+### [Try the live demo](https://khojlo-app.vercel.app)
+
+No sign-up needed: tap **Explore as a customer** or **Explore as an owner**. The demo data is reset every day.
+
+<a href="https://khojlo-app.vercel.app/video/khojlo-intro.mp4"><img src="docs/video/khojlo-intro-preview.webp" alt="Khojlo intro video: finding a new place, asking Kai, checking in and the owner dashboard" width="320"></a>
+
+[Watch the 45-second intro with sound](https://khojlo-app.vercel.app/video/khojlo-intro.mp4)
 
 </div>
 
@@ -46,8 +52,6 @@ Khojlo turns that around for local businesses in Pakistan.
 
 ## Screenshots
 
-![Map, home feed, a business page, Kai and the owner dashboard](docs/screenshots/hero.jpg)
-
 <table>
 <tr>
 <td align="center"><img src="docs/screenshots/home.webp" alt="Home feed" width="240"><br><sub>Home feed</sub></td>
@@ -65,7 +69,7 @@ Khojlo turns that around for local businesses in Pakistan.
 </tr>
 </table>
 
-All businesses, people and reviews shown are demo data.
+All businesses, people and reviews shown are demo data. Photo credits are in [CREDITS.md](backend/app/db/demo_photos/CREDITS.md).
 
 ## What makes it interesting
 
@@ -117,7 +121,7 @@ flowchart LR
 api/          Vercel entry point for the API
 backend/      FastAPI app: api/ (routes), services/ (rules), models/ (tables), tests, evals
 frontend/     Flutter app: lib/core (design system, network) and lib/features/<area>
-docs/         how it works, requirements (SRS), diagrams, design, brand
+docs/         how it works, requirements (SRS), diagrams, design, brand, intro video
 ```
 
 ## Run it locally

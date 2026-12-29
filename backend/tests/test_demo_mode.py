@@ -109,5 +109,7 @@ def test_proxy_headers_count_only_when_trusted(monkeypatch):
     assert client_ip(_request()) == "10.0.0.1"
 
 
-def test_postgres_scheme_is_accepted():
-    assert Settings(DATABASE_URL="postgres://u:p@h/db").DATABASE_URL == "postgresql://u:p@h/db"
+def test_database_url_names_the_installed_driver():
+    for scheme in ("postgres", "postgresql", "postgresql+psycopg2"):
+        assert Settings(DATABASE_URL=f"{scheme}://u:p@h/db").DATABASE_URL == "postgresql+psycopg2://u:p@h/db"
+    assert Settings(DATABASE_URL="sqlite://").DATABASE_URL == "sqlite://"

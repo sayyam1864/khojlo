@@ -164,8 +164,10 @@ class Settings(BaseSettings):
     @field_validator("DATABASE_URL")
     @classmethod
     def _sqlalchemy_url(cls, url: str) -> str:
-        """Hosts hand out `postgres://`, a scheme SQLAlchemy doesn't accept."""
-        return "postgresql://" + url[len("postgres://"):] if url.startswith("postgres://") else url
+        """Hosts hand out `postgres://` or `postgresql://`. Name the installed driver, because
+        SQLAlchemy rejects the first and picks its own default for the second (psycopg 3 from 2.1)."""
+        scheme, sep, rest = url.partition("://")
+        return f"postgresql+psycopg2://{rest}" if sep and scheme in ("postgres", "postgresql") else url
 
     @property
     def kai_provider_names(self) -> list[str]:
